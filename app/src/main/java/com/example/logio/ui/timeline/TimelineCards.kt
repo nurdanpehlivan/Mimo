@@ -479,7 +479,7 @@ internal fun HealthActivityCard(
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 if (healthSteps == null) {
-                    // Bugün için Health Connect'ten adım gelmedi (izin yok ya da henüz eşitlenmedi)
+                    // Bugün için adım gelmedi (izin yok ya da henüz eşitlenmedi); dokununca eşitleme akışı başlar
                     Text(
                         stringResource(R.string.steps_connect_health),
                         style = MaterialTheme.typography.labelSmall,

@@ -51,6 +51,7 @@ class EntryLocalizer(
             EntryType.MOOD -> retemplate(content, R.string.entry_mood_content)
             EntryType.WATER -> retemplate(content, R.string.entry_water_content)
             EntryType.STEPS -> retemplate(content, R.string.entry_steps_content)
+                ?: retemplate(content, R.string.entry_steps_content_phone)
             // Uyku metninin sonuna kullanıcının notu eklenmiş olabilir: o kısım aynen korunur
             EntryType.SLEEP -> retemplate(content, R.string.entry_sleep_manual, keepSuffix = true)
                 ?: retemplate(content, R.string.entry_sleep_health, keepSuffix = true)

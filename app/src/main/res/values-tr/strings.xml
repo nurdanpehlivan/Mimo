@@ -36,7 +36,7 @@
     <string name="tile_voice_hint">Kaydet</string>
     <string name="tile_water_hint">Bardak ekle</string>
     <string name="tile_steps">Adım</string>
-    <string name="tile_steps_hint">Sağlık’tan</string>
+    <string name="tile_steps_hint">Otomatik</string>
     <string name="tile_sleep_hint">Gece süresi</string>
     <string name="tile_map">Harita</string>
     <string name="tile_tasks">Görevler</string>
@@ -333,7 +333,7 @@
     <string name="voice_not_transcribed">Henüz yazıya çevrilmedi.</string>
     <string name="voice_transcribing">Çevriliyor...</string>
     <string name="voice_transcribe">Yazıya Çevir</string>
-    <string name="steps_connect_health">Health Connect’ten al</string>
+    <string name="steps_connect_health">Adımları eşitle</string>
     <string name="goal_value">Hedef %s</string>
     <string name="sleep_no_record">Kayıt yok</string>
     <string name="sleep_too_little">Yetersiz</string>
@@ -513,4 +513,13 @@
     <string name="greeting_evening_plain">İyi akşamlar</string>
     <string name="greeting_night_plain">İyi geceler</string>
     <string name="profile_add_name">Adını ekle</string>
+    <!-- Adım kaynağı: Health Connect ya da telefonun sensörü (PhoneStepsSource) -->
+    <string name="entry_steps_content_phone">Telefonun adım sayacından: Bugün %d adım attınız.</string>
+    <string name="steps_synced_health">Adımlar Health Connect’ten eşitlendi.</string>
+    <string name="steps_synced_phone">Adımlar telefonunun adım sayacından alındı.</string>
+    <string name="steps_phone_started">Telefonun adımlarını saymaya başladı. Biraz yürüdükten sonra burada görünecek.</string>
+    <string name="steps_phone_permission_needed">Health Connect’te adım verisi yok. Mimo adımlarını telefonunun sensörüyle sayabilir.</string>
+    <string name="steps_phone_permission_action">İzin ver</string>
+    <string name="steps_phone_permission_denied">Adımları telefonla saymak için Ayarlar’dan Mimo’ya “Fiziksel aktivite” izni ver.</string>
+    <string name="steps_no_source">Bu telefonda adım verisi bulunamadı. Health Connect’e adım yazan bir uygulama (ör. Samsung Health ya da akıllı saat uygulaması) kurabilirsin.</string>
 </resources>

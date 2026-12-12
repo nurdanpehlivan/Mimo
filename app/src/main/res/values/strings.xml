@@ -36,7 +36,7 @@
     <string name="tile_voice_hint">Record</string>
     <string name="tile_water_hint">Add a glass</string>
     <string name="tile_steps">Steps</string>
-    <string name="tile_steps_hint">From Health</string>
+    <string name="tile_steps_hint">Automatic</string>
     <string name="tile_sleep_hint">Last night</string>
     <string name="tile_map">Map</string>
     <string name="tile_tasks">Tasks</string>
@@ -322,7 +322,7 @@
     <string name="voice_not_transcribed">Not transcribed yet.</string>
     <string name="voice_transcribing">Transcribing...</string>
     <string name="voice_transcribe">Transcribe</string>
-    <string name="steps_connect_health">Get from Health Connect</string>
+    <string name="steps_connect_health">Sync steps</string>
     <string name="goal_value">Goal %s</string>
     <string name="sleep_no_record">No record</string>
     <string name="sleep_too_little">Too little</string>
@@ -500,4 +500,13 @@
     <string name="greeting_evening_plain">Good evening</string>
     <string name="greeting_night_plain">Good night</string>
     <string name="profile_add_name">Add your name</string>
+    <!-- Adım kaynağı: Health Connect ya da telefonun sensörü (PhoneStepsSource) -->
+    <string name="entry_steps_content_phone">From your phone’s step counter: %d steps today.</string>
+    <string name="steps_synced_health">Steps synced from Health Connect.</string>
+    <string name="steps_synced_phone">Steps synced from your phone’s step counter.</string>
+    <string name="steps_phone_started">Your phone has started counting your steps. They’ll show up here after a short walk.</string>
+    <string name="steps_phone_permission_needed">Health Connect has no step data. Mimo can count steps with your phone’s sensor.</string>
+    <string name="steps_phone_permission_action">Allow</string>
+    <string name="steps_phone_permission_denied">To count steps with your phone, allow “Physical activity” for Mimo in Settings.</string>
+    <string name="steps_no_source">No step data on this phone. You can install an app that writes steps to Health Connect (e.g. Samsung Health or a smartwatch app).</string>
 </resources>

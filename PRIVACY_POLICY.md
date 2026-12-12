@@ -1,6 +1,6 @@
 # Mimo – Privacy Policy
 
-**Last updated:** October 19, 2026
+**Last updated:** December 12, 2026
 
 Mimo is a personal journal app. This policy explains what data Mimo handles, where it goes, and what control you have over it.
 
@@ -38,10 +38,13 @@ With your permission, Mimo **reads** your daily step count and sleep sessions fr
 
 Mimo's use of information received from Health Connect adheres to the Health Connect Permissions policy, including the Limited Use requirements.
 
+If Health Connect has no step data on your phone, Mimo can instead count your steps with your phone's own step sensor, through Google Play services (Recording API). This only starts after you allow the "Physical activity" permission. The step counts are stored on your device by Google Play services, are only used to show your daily steps in Mimo, and are never sent to us or shared. You can stop it at any time by revoking the permission in your phone's settings.
+
 ## 4. Permissions
 - **Microphone** – only when you record a voice note.
 - **Location** – only when you pick a place on the map and tap "my location".
 - **Health Connect (steps, sleep)** – read only, as described above.
+- **Physical activity** – only to count steps with your phone's sensor when Health Connect has no step data.
 - **Internet** – for the features in section 2.
 
 All permissions are optional; you can deny them and keep using the rest of the app.
@@ -62,7 +65,7 @@ Questions or requests: **[E-POSTA ADRESİN]**
 
 # Mimo – Gizlilik Politikası
 
-**Son güncelleme:** 19 Ekim 2026
+**Son güncelleme:** 12 Aralık 2026
 
 Mimo kişisel bir günlük uygulamasıdır. Bu politika, Mimo'nun hangi verileri işlediğini, bu verilerin nereye gittiğini ve senin ne kontrolün olduğunu açıklar.
 
@@ -100,10 +103,13 @@ Her hizmetin kendi gizlilik politikası geçerlidir:
 
 Mimo'nun Health Connect'ten aldığı bilgileri kullanımı, Sınırlı Kullanım gereklilikleri dahil Health Connect İzinleri politikasına uygundur.
 
+Telefonunda Health Connect'te adım verisi yoksa Mimo, adımlarını Google Play Hizmetleri (Recording API) üzerinden telefonunun kendi adım sensörüyle sayabilir. Bu yalnızca "Fiziksel aktivite" iznini verdikten sonra başlar. Adım sayıları Google Play Hizmetleri tarafından telefonunda saklanır, yalnızca Mimo'da günlük adımını göstermek için kullanılır, bize gönderilmez ve paylaşılmaz. İzni telefonunun ayarlarından kaldırarak istediğin zaman durdurabilirsin.
+
 ## 4. İzinler
 - **Mikrofon** – yalnızca sesli not kaydederken.
 - **Konum** – yalnızca haritada yer seçip "konumum"a dokunduğunda.
 - **Health Connect (adım, uyku)** – yalnızca okuma, yukarıda anlatıldığı gibi.
+- **Fiziksel aktivite** – yalnızca Health Connect'te adım yoksa adımları telefonun sensörüyle saymak için.
 - **İnternet** – 2. bölümdeki özellikler için.
 
 Tüm izinler isteğe bağlıdır; reddedip uygulamanın geri kalanını kullanmaya devam edebilirsin.

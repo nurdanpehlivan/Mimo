@@ -40,10 +40,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.health.connect.client.HealthConnectClient
 import androidx.health.connect.client.PermissionController
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.example.logio.R
+import com.example.logio.data.health.PhoneStepsSource
 import com.example.logio.data.local.EntryType
 import com.example.logio.data.local.JournalEntryEntity
 import com.example.logio.ui.navigation.BottomTab
@@ -95,28 +95,58 @@ fun TimelineScreen(
     val healthConnectManager = viewModel.healthConnectManager
     val snackbarHostState = remember { SnackbarHostState() }
     // Uyarı yazıları çizim sırasında alınır; dil değişince yenileriyle güncellenir
-    val healthSyncingText = stringResource(R.string.health_syncing)
-    val healthPermissionsMissingText = stringResource(R.string.health_permissions_missing)
-    val healthUnsupportedText = stringResource(R.string.health_unsupported)
+    val stepsFromHealthText = stringResource(R.string.steps_synced_health)
+    val stepsFromPhoneText = stringResource(R.string.steps_synced_phone)
+    val stepsPhoneStartedText = stringResource(R.string.steps_phone_started)
+    val stepsPermissionNeededText = stringResource(R.string.steps_phone_permission_needed)
+    val stepsPermissionActionText = stringResource(R.string.steps_phone_permission_action)
+    val stepsPermissionDeniedText = stringResource(R.string.steps_phone_permission_denied)
+    val stepsNoSourceText = stringResource(R.string.steps_no_source)
+
+    // Eşitleme sonucunu kullanıcıya söyler. askPhonePermission verilirse izin eksikken snackbar'da "İzin ver" düğmesi çıkar.
+    suspend fun showStepResult(result: StepSyncResult, askPhonePermission: (() -> Unit)?) {
+        when (result) {
+            StepSyncResult.FROM_HEALTH_CONNECT -> snackbarHostState.showSnackbar(stepsFromHealthText)
+            StepSyncResult.FROM_PHONE -> snackbarHostState.showSnackbar(stepsFromPhoneText)
+            StepSyncResult.PHONE_JUST_STARTED -> snackbarHostState.showSnackbar(stepsPhoneStartedText, duration = SnackbarDuration.Long)
+            StepSyncResult.NO_SOURCE -> snackbarHostState.showSnackbar(stepsNoSourceText, duration = SnackbarDuration.Long)
+            StepSyncResult.NEEDS_PHONE_PERMISSION -> {
+                if (askPhonePermission == null) {
+                    snackbarHostState.showSnackbar(stepsPermissionDeniedText, duration = SnackbarDuration.Long)
+                } else {
+                    val action = snackbarHostState.showSnackbar(
+                        message = stepsPermissionNeededText,
+                        actionLabel = stepsPermissionActionText,
+                        duration = SnackbarDuration.Long
+                    )
+                    if (action == SnackbarResult.ActionPerformed) askPhonePermission()
+                }
+            }
+        }
+    }
+
+    // Telefonun adım sensörü için "Fiziksel aktivite" izni (Health Connect'te adım yoksa yedek kaynak)
+    val phonePermissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        coroutineScope.launch {
+            if (granted) showStepResult(viewModel.syncHealthDataNow(), askPhonePermission = null)
+            else snackbarHostState.showSnackbar(stepsPermissionDeniedText, duration = SnackbarDuration.Long)
+        }
+    }
+    val askPhonePermission: () -> Unit = {
+        PhoneStepsSource.runtimePermission?.let { phonePermissionLauncher.launch(it) }
+    }
 
     val permissionsLauncher = rememberLauncherForActivityResult(
         PermissionController.createRequestPermissionResultContract()
-    ) { grantedPermissions ->
+    ) { _ ->
         // Uyku penceresi açıksa izin sonrası Health Connect verisini yeniden oku
         viewModel.loadHealthSleep()
 
+        // İzin kısmen ya da hiç verilmese de eşitlenir: adım Health Connect'ten gelmezse telefonun sensörü önerilir
         coroutineScope.launch {
-            val missingPermissions = healthConnectManager.permissions - grantedPermissions
-            if (missingPermissions.isEmpty()) {
-                viewModel.syncHealthData()
-                snackbarHostState.showSnackbar(
-                    healthSyncingText
-                )
-            } else {
-                snackbarHostState.showSnackbar(
-                    healthPermissionsMissingText
-                )
-            }
+            showStepResult(viewModel.syncHealthDataNow(), askPhonePermission)
         }
     }
 
@@ -165,7 +195,7 @@ fun TimelineScreen(
         }
     }
 
-    // Adımlar yalnızca Health Connect'ten gelir: uygulama her öne geldiğinde (izin verilmişse) sessizce eşitlenir
+    // Adımlar Health Connect'ten, o boşsa telefonun sensöründen gelir: uygulama her öne geldiğinde (izin verilmişse) sessizce eşitlenir
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
@@ -193,7 +223,7 @@ fun TimelineScreen(
             .maxByOrNull { it.createdAt }
             ?.sleepHours
     }
-    // Health Connect'ten eşitlenen bugünkü adım (gün başına tek kayıt tutulur)
+    // Eşitlenen bugünkü adım (Health Connect ya da telefon sensörü; gün başına tek kayıt tutulur)
     val healthStepsToday = remember(entries) {
         val now = System.currentTimeMillis()
         entries
@@ -246,42 +276,26 @@ fun TimelineScreen(
         }
     }
 
-    // Health Connect eşitleme akışı: hem liste içindeki buton hem de hızlı ekleme menüsü kullanır
+    // Adım/uyku eşitleme akışı: hem liste içindeki buton hem de hızlı ekleme menüsü kullanır.
+    // Health Connect varsa önce onun izinleri istenir. Yoksa (Android 8–13'te çoğu zaman kurulu değil) kullanıcıya
+    // uygulama kurdurmak yerine telefonun kendi adım sensörüne geçilir.
     val onHealthSyncClick: () -> Unit = {
-        val status = healthConnectManager.getAvailabilityStatus()
-
-        when (status) {
-
-            HealthConnectClient.SDK_AVAILABLE -> {
-
-                coroutineScope.launch {
-                    val missingPermissions =
-                        healthConnectManager.permissions - healthConnectManager.getGrantedPermissions()
-
-                    if (missingPermissions.isEmpty()) {
-                        viewModel.syncHealthData()
-                        snackbarHostState.showSnackbar(
-                            healthSyncingText
-                        )
-                    } else {
-                        // Eksik izinler istenir; sonuç permissionsLauncher'a döner
-                        permissionsLauncher.launch(missingPermissions)
-                    }
+        coroutineScope.launch {
+            if (healthConnectManager.isAvailable()) {
+                val missingPermissions =
+                    healthConnectManager.permissions - healthConnectManager.getGrantedPermissions()
+                if (missingPermissions.isNotEmpty()) {
+                    // Sonuç permissionsLauncher'a döner, eşitleme orada yapılır
+                    permissionsLauncher.launch(missingPermissions)
+                    return@launch
                 }
             }
-
-            HealthConnectClient.SDK_UNAVAILABLE_PROVIDER_UPDATE_REQUIRED -> {
-
-                healthConnectManager.openPlayStoreForHealthConnect()
-            }
-
-            HealthConnectClient.SDK_UNAVAILABLE -> {
-
-                coroutineScope.launch {
-                    snackbarHostState.showSnackbar(
-                        healthUnsupportedText
-                    )
-                }
+            val result = viewModel.syncHealthDataNow()
+            if (result == StepSyncResult.NEEDS_PHONE_PERMISSION && PhoneStepsSource.runtimePermission != null) {
+                // Kullanıcı zaten "eşitle"ye bastı: ara mesaj göstermeden doğrudan izin penceresi açılır
+                askPhonePermission()
+            } else {
+                showStepResult(result, askPhonePermission = null)
             }
         }
     }

@@ -71,6 +71,8 @@ ksp {
 
 dependencies {
     implementation(libs.androidx.core.ktx)
+    // Açılış ekranı: Android 12 öncesinde de aynı görünüm
+    implementation(libs.androidx.core.splashscreen)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
     implementation(platform(libs.androidx.compose.bom))
@@ -116,6 +118,8 @@ dependencies {
 
     // Health Connect
     implementation("androidx.health.connect:connect-client:1.1.0")
+    // Health Connect'te adım yoksa telefonun kendi adım sensörü (Recording API, Play Hizmetleri)
+    implementation("com.google.android.gms:play-services-fitness:21.2.0")
 
     testImplementation(libs.junit)
     // Android'in org.json'u telefonsuz testlerde yok; yedek biçimi testleri gerçek uygulamasını kullanır

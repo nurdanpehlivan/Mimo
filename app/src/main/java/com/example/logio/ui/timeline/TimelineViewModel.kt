@@ -22,6 +22,7 @@ import com.example.logio.data.audio.AudioRecordResult
 import com.example.logio.data.audio.AudioRecorderManager
 import com.example.logio.data.audio.VoiceTranscriber
 import com.example.logio.data.health.HealthConnectManager
+import com.example.logio.data.health.PhoneStepsSource
 import com.example.logio.data.health.SleepSummary
 import com.example.logio.data.journal.JournalRepository
 import com.example.logio.data.local.EntryType
@@ -57,6 +58,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 import java.io.File
@@ -80,6 +83,20 @@ sealed interface HealthSleepState {
 // Health Connect eşitlemesinde okunan gün sayısı (bugün dahil)
 private const val STEP_SYNC_DAYS = 7
 
+/** Adım eşitlemesinin sonucu: ekranda hangi mesajın (ya da izin isteğinin) gösterileceğini belirler. */
+enum class StepSyncResult {
+    /** Adımlar Health Connect'ten geldi (Android 14+ telefonun sensörü, Samsung Health, Fit, saat…). */
+    FROM_HEALTH_CONNECT,
+    /** Health Connect'te adım yoktu; telefonun kendi sensöründen alındı. */
+    FROM_PHONE,
+    /** Telefon sayacı yeni başladı, henüz kayıt yok (abonelikten önceki adımlar alınamaz). */
+    PHONE_JUST_STARTED,
+    /** Health Connect'te adım yok; telefon sayacı için "Fiziksel aktivite" izni gerekiyor. */
+    NEEDS_PHONE_PERMISSION,
+    /** Hiçbir kaynaktan adım alınamıyor (Play Hizmetleri yok vb.). */
+    NO_SOURCE
+}
+
 @HiltViewModel
 class TimelineViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
@@ -89,6 +106,7 @@ class TimelineViewModel @Inject constructor(
     private val audioRecorderManager: AudioRecorderManager,
     private val audioPlayerManager: AudioPlayerManager,
     val healthConnectManager: HealthConnectManager,
+    val phoneStepsSource: PhoneStepsSource,
     profileRepository: ProfileRepository,
     private val linkPreviewFetcher: LinkPreviewFetcher,
     premiumManager: PremiumManager,
@@ -576,33 +594,71 @@ class TimelineViewModel @Inject constructor(
         }
     }
 
+    // Uygulama öne gelince ve butona basınca aynı anda eşitleme olursa aynı gün iki adım kaydı yazılmasın
+    private val healthSyncMutex = Mutex()
+
+    /** Uygulama öne geldiğinde sessiz eşitleme: sonuç gösterilmez, izin istenmez. */
     fun syncHealthData() {
-        viewModelScope.launch {
-            // Adım ve uyku birbirinden bağımsız okunur: her biri yalnızca kendi iznine bakar ve izin yoksa
-            // boş döner. Kullanıcı sadece adıma izin verdiyse adımlar yine eşitlenir.
-            try {
-                val zoneId = ZoneId.systemDefault()
-                val today = ZonedDateTime.now(zoneId).toLocalDate()
+        viewModelScope.launch { syncHealthDataNow() }
+    }
 
-                // Son 7 gün tek istekte, her biri tam gün olarak okunur: eski sürümün yazdığı eksik değerler düzelir,
-                // uygulamanın açılmadığı günler tamamlanır (neden tam gün: HealthConnectManager.readDailySteps)
-                val dailySteps = healthConnectManager.readDailySteps(today.minusDays(STEP_SYNC_DAYS - 1L), today)
-                if (dailySteps.isNotEmpty()) upsertDailySteps(dailySteps, today, zoneId)
+    /**
+     * Adım ve uykuyu eşitler, adımın nereden geldiğini döndürür (kullanıcı butona bastığında mesaj göstermek için).
+     * Adım ve uyku birbirinden bağımsız okunur: her biri yalnızca kendi iznine bakar ve izin yoksa boş döner.
+     */
+    suspend fun syncHealthDataNow(): StepSyncResult = healthSyncMutex.withLock {
+        var result = StepSyncResult.NO_SOURCE
+        try {
+            val zoneId = ZoneId.systemDefault()
+            val today = ZonedDateTime.now(zoneId).toLocalDate()
+            result = syncSteps(today, zoneId)
 
-                healthConnectManager.readLastNightSleep(Instant.now())?.let { summary ->
-                    insertHealthSleepIfNew(summary, note = "")
-                }
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                Timber.e(e, "Sağlık verisi çekilirken hata oluştu")
+            healthConnectManager.readLastNightSleep(Instant.now())?.let { summary ->
+                insertHealthSleepIfNew(summary, note = "")
             }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Timber.e(e, "Sağlık verisi çekilirken hata oluştu")
         }
+        result
+    }
+
+    /**
+     * Adım kaynağı sırası:
+     * 1. Health Connect: Android 14+ telefonlarda adımı sensörden kendisi sayar; Samsung Health, Fit, akıllı saat de buraya yazar.
+     * 2. Telefonun sensörü (PhoneStepsSource): Health Connect yoksa ya da içinde adım yoksa (çoğunlukla Android 8–13).
+     * Son 7 gün tek istekte, her biri tam gün olarak okunur: uygulamanın açılmadığı günler de tamamlanır.
+     */
+    private suspend fun syncSteps(today: LocalDate, zoneId: ZoneId): StepSyncResult {
+        val firstDay = today.minusDays(STEP_SYNC_DAYS - 1L)
+
+        val healthSteps = healthConnectManager.readDailySteps(firstDay, today)
+        if (healthSteps.values.any { it > 0 }) {
+            upsertDailySteps(healthSteps, today, zoneId, R.string.entry_steps_content)
+            return StepSyncResult.FROM_HEALTH_CONNECT
+        }
+
+        if (!phoneStepsSource.isSupported()) return StepSyncResult.NO_SOURCE
+        if (!phoneStepsSource.hasPermission()) return StepSyncResult.NEEDS_PHONE_PERMISSION
+        if (!phoneStepsSource.ensureRecording()) return StepSyncResult.NO_SOURCE
+
+        val phoneSteps = phoneStepsSource.readDailySteps(firstDay, today)
+        if (phoneSteps.values.any { it > 0 }) {
+            upsertDailySteps(phoneSteps, today, zoneId, R.string.entry_steps_content_phone)
+            return StepSyncResult.FROM_PHONE
+        }
+        return StepSyncResult.PHONE_JUST_STARTED
     }
 
     // Adım gün boyu biriken bir toplam: gün başına tek kayıt tutulur, her eşitlemede güncellenir.
     // Eski sürümün her eşitlemede eklediği kopyalar da burada temizlenir (her gün için en son kayıt kalır).
-    private suspend fun upsertDailySteps(dailySteps: Map<LocalDate, Long>, today: LocalDate, zoneId: ZoneId) {
+    private suspend fun upsertDailySteps(
+        dailySteps: Map<LocalDate, Long>,
+        today: LocalDate,
+        zoneId: ZoneId,
+        @StringRes contentRes: Int
+    ) {
         val stepEntriesByDay = journalRepository.entriesOfType(EntryType.STEPS).first()
             .groupBy { Instant.ofEpochMilli(it.createdAt).atZone(zoneId).toLocalDate() }
         stepEntriesByDay.values.forEach { dayEntries ->
@@ -611,7 +667,7 @@ class TimelineViewModel @Inject constructor(
 
         dailySteps.forEach { (day, steps) ->
             if (steps <= 0) return@forEach
-            val content = str(R.string.entry_steps_content, steps)
+            val content = str(contentRes, steps)
             val existing = stepEntriesByDay[day]?.maxByOrNull { it.createdAt }
             // Bugünün kaydı "şu an"a, geçmiş günlerinki o günün sonuna yazılır (kayıt doğru güne düşsün)
             val timestamp = if (day == today) System.currentTimeMillis()

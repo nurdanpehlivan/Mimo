@@ -5,4 +5,14 @@
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowBackground">@color/mimo_cream</item>
     </style>
+
+    <!--
+        Açılış ekranı (core-splashscreen): uygulamanın krem zemini üzerinde Mimo simgesi.
+        Uygulama hazır olunca Theme.Logio'ya geçer; MainActivity simgeyi yumuşakça küçültüp soldurur.
+    -->
+    <style name="Theme.Logio.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/mimo_cream</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.Logio</item>
+    </style>
 </resources>

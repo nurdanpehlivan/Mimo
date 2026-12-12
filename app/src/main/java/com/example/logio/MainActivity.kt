@@ -11,6 +11,8 @@ import android.content.Context
 import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
+import android.view.animation.AccelerateInterpolator
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -46,6 +48,26 @@ class MainActivity : FragmentActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Açılış ekranı: super.onCreate'ten önce kurulmalı (bkz. Theme.Logio.Splash)
+        val splash = installSplashScreen()
+        // Simge kapanırken hafifçe küçülür ve solar; zemin de onunla birlikte kaybolur
+        splash.setOnExitAnimationListener { provider ->
+            val icon = provider.iconView
+            val duration = 280L
+            icon.animate()
+                .scaleX(0.85f)
+                .scaleY(0.85f)
+                .alpha(0f)
+                .setDuration(duration)
+                .setInterpolator(AccelerateInterpolator())
+                .start()
+            provider.view.animate()
+                .alpha(0f)
+                .setStartDelay(80L)
+                .setDuration(duration)
+                .withEndAction { provider.remove() }
+                .start()
+        }
         super.onCreate(savedInstanceState)
         locked = savedInstanceState?.getBoolean(KEY_LOCKED) ?: AppLock.isEnabled(this)
 
