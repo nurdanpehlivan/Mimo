@@ -522,4 +522,15 @@
     <string name="steps_phone_permission_action">İzin ver</string>
     <string name="steps_phone_permission_denied">Adımları telefonla saymak için Ayarlar’dan Mimo’ya “Fiziksel aktivite” izni ver.</string>
     <string name="steps_no_source">Bu telefonda adım verisi bulunamadı. Health Connect’e adım yazan bir uygulama (ör. Samsung Health ya da akıllı saat uygulaması) kurabilirsin.</string>
+    <!-- Premium öne çıkarma: menüde Journey/PRO, kalan öğün analizi, tanıtım kartı -->
+    <string name="tile_journey_hint">Film yap</string>
+    <plurals name="tile_meal_left">
+        <item quantity="one">%d hak kaldı</item>
+        <item quantity="other">%d hak kaldı</item>
+    </plurals>
+    <string name="premium_promo_title">Anılarını filme dönüştür ✨</string>
+    <string name="premium_promo_desc">Mimo Premium ile tüm Journey videoları ve sınırsız yapay zekâ öğün analizi.</string>
+    <string name="premium_promo_action">Keşfet</string>
+    <string name="meal_one_free_left">Bugün 1 ücretsiz öğün analizin kaldı. Premium ile sınırsız kullan.</string>
+    <string name="meal_last_free_used">Bugünkü son ücretsiz öğün analizini kullandın. Premium ile sınırsız kullan.</string>
 </resources>

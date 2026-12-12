@@ -56,6 +56,8 @@ import com.example.logio.ui.theme.logioFieldColors
 import com.example.logio.util.EntryLauncher
 import kotlinx.coroutines.launch
 import com.example.logio.ui.premium.PremiumDialog
+import com.example.logio.ui.premium.PremiumPromo
+import com.example.logio.ui.premium.PremiumPromoCard
 import com.example.logio.ui.premium.PremiumReason
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -187,6 +189,26 @@ fun TimelineScreen(
             viewModel.clearPlaybackError()
         }
     }
+
+    // Son ücretsiz öğün analizlerinde Premium önerisi (snackbar'daki düğme Premium penceresini açar)
+    val mealQuotaNotice by viewModel.mealQuotaNotice.collectAsState()
+    val mealLastFreeText = stringResource(R.string.meal_last_free_used)
+    val mealOneLeftText = stringResource(R.string.meal_one_free_left)
+    val premiumActionText = stringResource(R.string.premium_badge)
+    LaunchedEffect(mealQuotaNotice) {
+        val left = mealQuotaNotice ?: return@LaunchedEffect
+        viewModel.clearMealQuotaNotice()
+        val action = snackbarHostState.showSnackbar(
+            message = if (left == 0) mealLastFreeText else mealOneLeftText,
+            actionLabel = premiumActionText,
+            duration = SnackbarDuration.Long
+        )
+        if (action == SnackbarResult.ActionPerformed) premiumReason = PremiumReason.GENERAL
+    }
+
+    // Premium tanıtım kartı: ücretsiz kullanıcı uygulamayı biraz kullandıktan sonra, kapatılırsa 14 gün gizli
+    var promoSnoozed by remember { mutableStateOf(PremiumPromo.isSnoozed(context)) }
+    val showPremiumPromo = !isPremium && !promoSnoozed && entries.size >= PremiumPromo.PROMO_MIN_ENTRIES
 
     LaunchedEffect(analysisError) {
         if (!analysisError.isNullOrBlank()) {
@@ -420,6 +442,19 @@ fun TimelineScreen(
 
                     }
 
+                    if (showPremiumPromo && searchQuery.isBlank()) {
+                        item(key = "premium-promo") {
+                            PremiumPromoCard(
+                                onExplore = { premiumReason = PremiumReason.GENERAL },
+                                onDismiss = {
+                                    PremiumPromo.dismiss(context)
+                                    promoSnoozed = true
+                                },
+                                modifier = Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 4.dp)
+                            )
+                        }
+                    }
+
                     if (visibleGroups.isEmpty() && entriesLoaded) {
                         item(key = "empty") {
                             Column(
@@ -520,7 +555,11 @@ fun TimelineScreen(
             }
 
             if (showQuickMenu) {
+                // Menü her açılışta bir kez okunur (gün içinde değişebilir)
+                val mealAnalysesLeft = remember { viewModel.mealAnalysesLeft() }
                 QuickAddBottomSheet(
+                    isPremium = isPremium,
+                    mealAnalysesLeft = mealAnalysesLeft,
                     onDismissRequest = { showQuickMenu = false },
                     onActionClick = { action ->
                         showQuickMenu = false

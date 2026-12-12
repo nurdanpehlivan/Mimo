@@ -24,13 +24,13 @@
     <string name="menu_page_popular">Más usados</string>
     <string name="menu_page_more">Más funciones</string>
     <string name="tile_journal">Diario</string>
-    <string name="tile_journal_hint">Escribir nota</string>
+    <string name="tile_journal_hint">Nueva nota</string>
     <string name="tile_mood_hint">¿Cómo estás?</string>
-    <string name="tile_photo_hint">Añadir recuerdo</string>
+    <string name="tile_photo_hint">Un recuerdo</string>
     <string name="tile_meal">Comida</string>
     <!-- Yapay zekâ kullanan menü kutularındaki küçük etiket -->
     <string name="badge_ai">IA</string>
-    <string name="tile_meal_hint">Escanear calorías</string>
+    <string name="tile_meal_hint">Ver calorías</string>
     <string name="tile_voice">Nota de voz</string>
     <string name="tile_voice_hint">Grabar</string>
     <string name="tile_water_hint">Añadir vaso</string>
@@ -508,4 +508,15 @@
     <string name="steps_phone_permission_action">Permitir</string>
     <string name="steps_phone_permission_denied">Para contar pasos con el teléfono, permite «Actividad física» para Mimo en Ajustes.</string>
     <string name="steps_no_source">No hay datos de pasos en este teléfono. Puedes instalar una app que escriba pasos en Health Connect (p. ej., Samsung Health o la app de un reloj inteligente).</string>
+    <!-- Premium öne çıkarma: menüde Journey/PRO, kalan öğün analizi, tanıtım kartı -->
+    <string name="tile_journey_hint">Haz un vídeo</string>
+    <plurals name="tile_meal_left">
+        <item quantity="one">Queda %d</item>
+        <item quantity="other">Quedan %d</item>
+    </plurals>
+    <string name="premium_promo_title">Convierte tus recuerdos en una película ✨</string>
+    <string name="premium_promo_desc">Mimo Premium desbloquea todos los vídeos Journey y el análisis de comidas con IA ilimitado.</string>
+    <string name="premium_promo_action">Descubrir</string>
+    <string name="meal_one_free_left">Te queda 1 análisis de comida gratis hoy. Hazlo ilimitado con Premium.</string>
+    <string name="meal_last_free_used">Ese fue tu último análisis de comida gratis de hoy. Hazlo ilimitado con Premium.</string>
 </resources>

@@ -14,7 +14,8 @@ enum class AppLanguage(val tag: String, val nativeName: String) {
     TURKISH("tr", "Türkçe"),
     ENGLISH("en", "English"),
     GERMAN("de", "Deutsch"),
-    SPANISH("es", "Español");
+    SPANISH("es", "Español"),
+    PORTUGUESE("pt", "Português");
 
     companion object {
         fun fromTag(tag: String?): AppLanguage =

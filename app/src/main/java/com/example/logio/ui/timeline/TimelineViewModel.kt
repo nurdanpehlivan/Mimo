@@ -128,6 +128,14 @@ class TimelineViewModel @Inject constructor(
     /** Öğün analizi yapılabilir mi: premium'da her zaman, ücretsizde günlük hak bitene kadar. */
     fun canAnalyzeMeal(): Boolean = isPremium.value || mealAnalysisQuota.remainingToday() > 0
 
+    /** Ücretsiz kullanıcının bugün kalan AI öğün analizi; Premium'da null (sınırsız). Menüde gösterilir. */
+    fun mealAnalysesLeft(): Int? = if (isPremium.value) null else mealAnalysisQuota.remainingToday()
+
+    // Ücretsiz kullanıcı son hakkına yaklaşınca (1 ya da 0 kaldı) ekranda Premium önerisi çıkar; değer kalan hak sayısı
+    private val _mealQuotaNotice = MutableStateFlow<Int?>(null)
+    val mealQuotaNotice: StateFlow<Int?> = _mealQuotaNotice.asStateFlow()
+    fun clearMealQuotaNotice() { _mealQuotaNotice.value = null }
+
     init {
         backfillLinkPreviews()
     }
@@ -432,7 +440,11 @@ class TimelineViewModel @Inject constructor(
                     )
                 )
 
-                if (!isPremium.value) mealAnalysisQuota.recordUse()
+                if (!isPremium.value) {
+                    mealAnalysisQuota.recordUse()
+                    val left = mealAnalysisQuota.remainingToday()
+                    if (left <= 1) _mealQuotaNotice.value = left
+                }
                 Timber.d("Yemek analizi kaydedildi")
 
             } catch (e: Exception) {

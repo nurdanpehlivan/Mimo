@@ -62,7 +62,7 @@ class GeminiService @Inject constructor() {
     suspend fun analyzeMealImage(bitmap: Bitmap): MealAnalysisResult? = withContext(Dispatchers.IO) {
         val scaledBitmap = scaleBitmapIfNeeded(bitmap, MAX_IMAGE_DIMENSION)
 
-        // Yemek adı uygulamanın o anki dilinde gelsin (Türkçe, English, Deutsch, Español)
+        // Yemek adı uygulamanın o anki dilinde gelsin (Türkçe, English, Deutsch, Español, Português)
         val mealLanguage = Locale.getDefault().getDisplayLanguage(Locale.ENGLISH)
         val prompt = """
             Bu yemek fotoğrafını analiz et ve sadece JSON döndür.

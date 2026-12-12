@@ -31,7 +31,7 @@
     <string name="tile_meal">Meal</string>
     <!-- Yapay zekâ kullanan menü kutularındaki küçük etiket -->
     <string name="badge_ai">AI</string>
-    <string name="tile_meal_hint">Scan calories</string>
+    <string name="tile_meal_hint">Scan a meal</string>
     <string name="tile_voice">Voice Note</string>
     <string name="tile_voice_hint">Record</string>
     <string name="tile_water_hint">Add a glass</string>
@@ -509,4 +509,16 @@
     <string name="steps_phone_permission_action">Allow</string>
     <string name="steps_phone_permission_denied">To count steps with your phone, allow “Physical activity” for Mimo in Settings.</string>
     <string name="steps_no_source">No step data on this phone. You can install an app that writes steps to Health Connect (e.g. Samsung Health or a smartwatch app).</string>
+    <!-- Premium öne çıkarma: menüde Journey/PRO, kalan öğün analizi, tanıtım kartı -->
+    <string name="badge_pro" translatable="false">PRO</string>
+    <string name="tile_journey_hint">Make a film</string>
+    <plurals name="tile_meal_left">
+        <item quantity="one">%d left</item>
+        <item quantity="other">%d left</item>
+    </plurals>
+    <string name="premium_promo_title">Turn your memories into a film ✨</string>
+    <string name="premium_promo_desc">Mimo Premium unlocks every Journey video and unlimited AI meal analysis.</string>
+    <string name="premium_promo_action">Explore</string>
+    <string name="meal_one_free_left">1 free meal analysis left today. Go unlimited with Premium.</string>
+    <string name="meal_last_free_used">That was today’s last free meal analysis. Go unlimited with Premium.</string>
 </resources>

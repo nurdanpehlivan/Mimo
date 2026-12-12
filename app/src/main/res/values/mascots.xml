@@ -27,4 +27,6 @@
     <!-- Uygulama kilidi ekranı -->
     <drawable name="mascot_lock">@drawable/ic_mascot_main</drawable>
     <drawable name="mascot_eating">@drawable/ic_mascot_eating</drawable>
+    <!-- Premium tanıtım kartı (zaman tüneli) -->
+    <drawable name="mascot_premium">@drawable/ic_mascot_premium</drawable>
 </resources>
