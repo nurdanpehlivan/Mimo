@@ -300,7 +300,8 @@ private fun VoiceNoteCard(
     modifier: Modifier = Modifier
 ) {
     val look = entryLook(entry.entryType)
-    val transcript = entry.content.trim().takeUnless { it.isBlank() || it == VOICE_PLACEHOLDER }
+    // Yazıya çevrilmiş metin; kullanıcı çevirttiyse ekranın dilindeki hali
+    val transcript = displayEntryContent(entry)?.trim()?.takeUnless { it.isBlank() || it == VOICE_PLACEHOLDER }
 
     LogioCard(modifier = modifier, onClick = onCardClick) {
         Row(verticalAlignment = Alignment.CenterVertically) {

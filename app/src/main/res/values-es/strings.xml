@@ -74,7 +74,7 @@
     </plurals>
     <string name="stats_add_first">Añade tu primer recuerdo ✨</string>
     <string name="stats_goal_progress">Meta %1$s · %2$d %%</string>
-    <string name="stats_nutrition_water">Nutrición y agua</string>
+    <string name="stats_nutrition_water">Nutrición</string>
     <string name="stats_water_avg">Agua %1$s L/día · %2$d %%</string>
     <string name="stats_no_water">Sin datos de agua</string>
     <string name="stats_weekly_flow">Resumen semanal</string>
@@ -519,4 +519,43 @@
     <string name="premium_promo_action">Descubrir</string>
     <string name="meal_one_free_left">Te queda 1 análisis de comida gratis hoy. Hazlo ilimitado con Premium.</string>
     <string name="meal_last_free_used">Ese fue tu último análisis de comida gratis de hoy. Hazlo ilimitado con Premium.</string>
+    <!-- Kayıt çevirisi (EntryTranslator) ve paylaşım menüsündeki ad -->
+    <string name="translate_to">Traducir al %s</string>
+    <string name="translate_in_progress">Traduciendo…</string>
+    <string name="translate_show_original">Ver original</string>
+    <string name="translate_show_translation">Ver traducción</string>
+    <string name="translate_failed">No se pudo traducir. Revisa tu conexión e inténtalo de nuevo.</string>
+    <string name="translate_by_ai">Traducido con IA</string>
+    <string name="share_label">Guardar en Mimo</string>
+    <!-- Günlük hatırlatma bildirimi (DailyReminder) -->
+    <string name="reminder_channel_name">Recordatorio diario</string>
+    <string name="reminder_setting">Recordatorio diario</string>
+    <string name="reminder_setting_desc_on">Cada día a las %s, solo si aún no has escrito</string>
+    <string name="reminder_setting_desc_off">Un aviso amable para registrar tu día</string>
+    <string name="reminder_time_title">Hora del recordatorio</string>
+    <string name="reminder_offer_title">¿Un recordatorio diario?</string>
+    <string name="reminder_offer_text">Si a las %s aún no has registrado tu día, Mimo te enviará un aviso amable. Puedes cambiar la hora en Perfil.</string>
+    <string name="reminder_offer_yes">Activar</string>
+    <string name="reminder_offer_no">Ahora no</string>
+    <string name="reminder_permission_denied">Para recibir recordatorios, permite las notificaciones de Mimo en los ajustes del teléfono.</string>
+    <string name="reminder_streak_title">Mantén tu racha 🔥</string>
+    <plurals name="reminder_streak_body">
+        <item quantity="one">Llevas %d día seguido escribiendo. ¡Añade hoy en unos segundos!</item>
+        <item quantity="other">Llevas %d días seguidos escribiendo. ¡Añade hoy en unos segundos!</item>
+    </plurals>
+    <string-array name="reminder_titles">
+        <item>¿Qué tal tu día? ✨</item>
+        <item>Mimo te echa de menos 💜</item>
+        <item>Hasta un momento pequeño cuenta</item>
+        <item>Tu diario te espera</item>
+        <item>¿Un repaso rápido?</item>
+    </string-array>
+    <string-array name="reminder_bodies">
+        <item>Guarda un momento de hoy: una foto, una nota o solo tu estado de ánimo.</item>
+        <item>¿Cómo te sientes ahora? Basta con un toque.</item>
+        <item>¿Has bebido suficiente agua hoy? Regístralo en un segundo 💧</item>
+        <item>Mañana te alegrarás de haber escrito hoy.</item>
+        <item>¿Qué te hizo sonreír hoy? Guárdalo en Mimo.</item>
+        <item>Haz una foto de tu cena y deja que la IA cuente las calorías 🍽️</item>
+    </string-array>
 </resources>

@@ -68,6 +68,38 @@ class EntryLocalizer(
         return localized ?: content
     }
 
+    /**
+     * Film/kitap kaydındaki internetten gelen özet: çevrilebilecek kısım. Kullanıcının notu ve puan/yazar ayrı kalır.
+     * Kayıt biçime uymuyorsa ya da özet boşsa null.
+     */
+    fun summary(entry: JournalEntryEntity): String? =
+        templateArgs(entry)?.getOrNull(SUMMARY_ARG)?.trim()?.takeIf { it.isNotBlank() }
+
+    /** Film/kitap içeriğini ekranın dilinde, özeti [translatedSummary] ile değiştirerek yeniden kurar. */
+    fun contentWithSummary(entry: JournalEntryEntity, translatedSummary: String): String? {
+        val id = summaryTemplate(entry.entryType) ?: return null
+        val args = templateArgs(entry)?.toMutableList() ?: return null
+        if (args.size <= SUMMARY_ARG) return null
+        args[SUMMARY_ARG] = translatedSummary
+        return TemplateText.fill(current.getString(id), args, locale)
+    }
+
+    private fun summaryTemplate(type: EntryType): Int? = when (type) {
+        EntryType.FILM -> R.string.entry_film_content
+        EntryType.BOOK -> R.string.entry_book_content
+        else -> null
+    }
+
+    private fun templateArgs(entry: JournalEntryEntity): List<String>? {
+        val id = summaryTemplate(entry.entryType) ?: return null
+        val text = entry.content.trim()
+        if (text.isEmpty()) return null
+        for (res in all) {
+            TemplateText.match(text, res.getString(id), keepSuffix = false)?.let { return it.args }
+        }
+        return null
+    }
+
     private fun titleLabels(type: EntryType): List<Label> = when (type) {
         EntryType.TEXT -> listOf(Label(R.string.action_note))
         EntryType.MOOD -> listOf(Label(R.string.action_mood))
@@ -139,6 +171,9 @@ class EntryLocalizer(
         listOf(0, 1, 2, 3, 5, 11, 21, 100).mapTo(LinkedHashSet()) { res.getQuantityString(id, it) }
 
     companion object {
+        // Film ve kitap biçimlerinde özet üçüncü değer (%3$s)
+        private const val SUMMARY_ARG = 2
+
         fun create(context: Context): EntryLocalizer {
             val base = context.resources.configuration
             val languages = AppLanguage.entries.filter { it != AppLanguage.SYSTEM }.map { language ->

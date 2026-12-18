@@ -6,6 +6,7 @@
  * - Timber: logları yalnızca test (debug) sürümünde açar.
  * - installAppCheck: Firebase App Check'i kurar. Test sürümünde Debug, Play Store sürümünde
  *   Play Integrity sağlayıcısı kullanılır (src/debug ve src/release içindeki AppCheckSetup.kt).
+ * - ReminderScheduler.schedule: günlük hatırlatma açıksa bir sonraki bildirimi kurar.
  * - PremiumManager.refresh: Mimo Premium satın alımını Google Play'den yeniden okur (iade, başka telefonda alım).
  */
 package com.example.logio
@@ -13,6 +14,7 @@ package com.example.logio
 import android.app.Application
 import android.content.Context
 import com.example.logio.data.premium.PremiumManager
+import com.example.logio.data.reminder.ReminderScheduler
 import com.example.logio.util.AppLocale
 import com.example.logio.util.Money
 import dagger.hilt.android.HiltAndroidApp
@@ -36,5 +38,7 @@ class LogioApp : Application() {
         premiumManager.refresh()
         // Harcama tutarlarında para birimini bulmak için SIM/şebeke ülkesine erişim
         Money.init(this)
+        // Günlük hatırlatma açıksa alarmı tazele (uygulama zorla kapatılırsa Android alarmları siler)
+        ReminderScheduler.schedule(this)
     }
 }

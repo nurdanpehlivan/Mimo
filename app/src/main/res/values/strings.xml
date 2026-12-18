@@ -521,4 +521,43 @@
     <string name="premium_promo_action">Explore</string>
     <string name="meal_one_free_left">1 free meal analysis left today. Go unlimited with Premium.</string>
     <string name="meal_last_free_used">That was today’s last free meal analysis. Go unlimited with Premium.</string>
+    <!-- Kayıt çevirisi (EntryTranslator) ve paylaşım menüsündeki ad -->
+    <string name="translate_to">Translate to %s</string>
+    <string name="translate_in_progress">Translating…</string>
+    <string name="translate_show_original">Show original</string>
+    <string name="translate_show_translation">Show translation</string>
+    <string name="translate_failed">Couldn’t translate. Check your connection and try again.</string>
+    <string name="translate_by_ai">Translated with AI</string>
+    <string name="share_label">Save to Mimo</string>
+    <!-- Günlük hatırlatma bildirimi (DailyReminder) -->
+    <string name="reminder_channel_name">Daily reminder</string>
+    <string name="reminder_setting">Daily reminder</string>
+    <string name="reminder_setting_desc_on">Every day at %s, only if you haven’t written yet</string>
+    <string name="reminder_setting_desc_off">A gentle nudge to log your day</string>
+    <string name="reminder_time_title">Reminder time</string>
+    <string name="reminder_offer_title">A gentle daily reminder?</string>
+    <string name="reminder_offer_text">If you haven’t logged your day by %s, Mimo will send you a little nudge. You can change the time in Profile.</string>
+    <string name="reminder_offer_yes">Turn on</string>
+    <string name="reminder_offer_no">Not now</string>
+    <string name="reminder_permission_denied">To get reminders, allow notifications for Mimo in your phone settings.</string>
+    <string name="reminder_streak_title">Keep your streak going 🔥</string>
+    <plurals name="reminder_streak_body">
+        <item quantity="one">You’ve written %d day in a row. Add today in a few seconds!</item>
+        <item quantity="other">You’ve written %d days in a row. Add today in a few seconds!</item>
+    </plurals>
+    <string-array name="reminder_titles">
+        <item>How was your day? ✨</item>
+        <item>Mimo misses you 💜</item>
+        <item>A small moment counts</item>
+        <item>Your journal is waiting</item>
+        <item>Time for a quick check-in</item>
+    </string-array>
+    <string-array name="reminder_bodies">
+        <item>Save one moment from today: a photo, a note or just your mood.</item>
+        <item>How are you feeling right now? One tap is enough.</item>
+        <item>Did you drink enough water today? Log it in a second 💧</item>
+        <item>Tomorrow you’ll be glad you wrote today down.</item>
+        <item>What made you smile today? Keep it in Mimo.</item>
+        <item>Snap your dinner and let the AI count the calories 🍽️</item>
+    </string-array>
 </resources>

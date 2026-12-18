@@ -74,7 +74,7 @@
     </plurals>
     <string name="stats_add_first">Füge deine erste Erinnerung hinzu ✨</string>
     <string name="stats_goal_progress">Ziel %1$s · %2$d %%</string>
-    <string name="stats_nutrition_water">Ernährung &amp; Wasser</string>
+    <string name="stats_nutrition_water">Ernährung</string>
     <string name="stats_water_avg">Wasser %1$s L/Tag · %2$d %%</string>
     <string name="stats_no_water">Keine Wasserdaten</string>
     <string name="stats_weekly_flow">Wochenverlauf</string>
@@ -519,4 +519,43 @@
     <string name="premium_promo_action">Entdecken</string>
     <string name="meal_one_free_left">Heute noch 1 kostenlose Mahlzeitanalyse. Mit Premium unbegrenzt.</string>
     <string name="meal_last_free_used">Das war heute deine letzte kostenlose Mahlzeitanalyse. Mit Premium unbegrenzt.</string>
+    <!-- Kayıt çevirisi (EntryTranslator) ve paylaşım menüsündeki ad -->
+    <string name="translate_to">Übersetzen: %s</string>
+    <string name="translate_in_progress">Wird übersetzt…</string>
+    <string name="translate_show_original">Original anzeigen</string>
+    <string name="translate_show_translation">Übersetzung anzeigen</string>
+    <string name="translate_failed">Übersetzung fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut.</string>
+    <string name="translate_by_ai">Mit KI übersetzt</string>
+    <string name="share_label">In Mimo speichern</string>
+    <!-- Günlük hatırlatma bildirimi (DailyReminder) -->
+    <string name="reminder_channel_name">Tägliche Erinnerung</string>
+    <string name="reminder_setting">Tägliche Erinnerung</string>
+    <string name="reminder_setting_desc_on">Täglich um %s, nur wenn du noch nichts geschrieben hast</string>
+    <string name="reminder_setting_desc_off">Ein sanfter Anstoß, deinen Tag festzuhalten</string>
+    <string name="reminder_time_title">Uhrzeit der Erinnerung</string>
+    <string name="reminder_offer_title">Eine sanfte tägliche Erinnerung?</string>
+    <string name="reminder_offer_text">Wenn du deinen Tag bis %s noch nicht festgehalten hast, schickt dir Mimo einen kleinen Hinweis. Die Uhrzeit kannst du im Profil ändern.</string>
+    <string name="reminder_offer_yes">Einschalten</string>
+    <string name="reminder_offer_no">Nicht jetzt</string>
+    <string name="reminder_permission_denied">Erlaube Mimo in den Einstellungen deines Handys Benachrichtigungen, um Erinnerungen zu erhalten.</string>
+    <string name="reminder_streak_title">Bleib dran 🔥</string>
+    <plurals name="reminder_streak_body">
+        <item quantity="one">Du schreibst seit %d Tag am Stück. Füge heute in wenigen Sekunden hinzu!</item>
+        <item quantity="other">Du schreibst seit %d Tagen am Stück. Füge heute in wenigen Sekunden hinzu!</item>
+    </plurals>
+    <string-array name="reminder_titles">
+        <item>Wie war dein Tag? ✨</item>
+        <item>Mimo vermisst dich 💜</item>
+        <item>Auch kleine Momente zählen</item>
+        <item>Dein Tagebuch wartet</item>
+        <item>Zeit für einen kurzen Check-in</item>
+    </string-array>
+    <string-array name="reminder_bodies">
+        <item>Halte einen Moment von heute fest: ein Foto, eine Notiz oder einfach deine Stimmung.</item>
+        <item>Wie fühlst du dich gerade? Ein Tippen reicht.</item>
+        <item>Hast du heute genug Wasser getrunken? In einer Sekunde notiert 💧</item>
+        <item>Morgen wirst du froh sein, dass du heute aufgeschrieben hast.</item>
+        <item>Was hat dich heute zum Lächeln gebracht? Bewahre es in Mimo auf.</item>
+        <item>Fotografiere dein Abendessen und lass die KI die Kalorien zählen 🍽️</item>
+    </string-array>
 </resources>

@@ -533,4 +533,43 @@
     <string name="premium_promo_action">Keşfet</string>
     <string name="meal_one_free_left">Bugün 1 ücretsiz öğün analizin kaldı. Premium ile sınırsız kullan.</string>
     <string name="meal_last_free_used">Bugünkü son ücretsiz öğün analizini kullandın. Premium ile sınırsız kullan.</string>
+    <!-- Kayıt çevirisi (EntryTranslator) ve paylaşım menüsündeki ad -->
+    <string name="translate_to">Çevir: %s</string>
+    <string name="translate_in_progress">Çevriliyor…</string>
+    <string name="translate_show_original">Orijinali göster</string>
+    <string name="translate_show_translation">Çeviriyi göster</string>
+    <string name="translate_failed">Çevrilemedi. Bağlantını kontrol edip tekrar dene.</string>
+    <string name="translate_by_ai">Yapay zekâ ile çevrildi</string>
+    <string name="share_label">Mimo’ya kaydet</string>
+    <!-- Günlük hatırlatma bildirimi (DailyReminder) -->
+    <string name="reminder_channel_name">Günlük hatırlatma</string>
+    <string name="reminder_setting">Günlük hatırlatma</string>
+    <string name="reminder_setting_desc_on">Her gün %s, yalnızca henüz yazmadıysan</string>
+    <string name="reminder_setting_desc_off">Gününü kaydetmen için nazik bir hatırlatma</string>
+    <string name="reminder_time_title">Hatırlatma saati</string>
+    <string name="reminder_offer_title">Her gün küçük bir hatırlatma?</string>
+    <string name="reminder_offer_text">%s olduğunda gününü henüz kaydetmediysen Mimo sana nazik bir bildirim göndersin. Saati Profil’den değiştirebilirsin.</string>
+    <string name="reminder_offer_yes">Aç</string>
+    <string name="reminder_offer_no">Şimdi değil</string>
+    <string name="reminder_permission_denied">Hatırlatma almak için telefonun ayarlarından Mimo’ya bildirim izni ver.</string>
+    <string name="reminder_streak_title">Serini koru 🔥</string>
+    <plurals name="reminder_streak_body">
+        <item quantity="one">%d gündür üst üste yazıyorsun. Bugünü de birkaç saniyede ekle!</item>
+        <item quantity="other">%d gündür üst üste yazıyorsun. Bugünü de birkaç saniyede ekle!</item>
+    </plurals>
+    <string-array name="reminder_titles">
+        <item>Bugün nasıldı? ✨</item>
+        <item>Mimo seni özledi 💜</item>
+        <item>Küçük bir an bile değerli</item>
+        <item>Günlüğün seni bekliyor</item>
+        <item>Hızlıca bir göz atalım mı?</item>
+    </string-array>
+    <string-array name="reminder_bodies">
+        <item>Bugünden bir anı sakla: bir fotoğraf, bir not ya da sadece ruh halin.</item>
+        <item>Şu an nasıl hissediyorsun? Tek dokunuş yeterli.</item>
+        <item>Bugün yeterince su içtin mi? Saniyede kaydet 💧</item>
+        <item>Yarın, bugünü yazdığın için sevineceksin.</item>
+        <item>Bugün seni ne gülümsetti? Mimo’da sakla.</item>
+        <item>Akşam yemeğinin fotoğrafını çek, kalorisini yapay zekâ hesaplasın 🍽️</item>
+    </string-array>
 </resources>

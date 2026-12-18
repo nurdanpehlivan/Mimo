@@ -1,5 +1,5 @@
 /*
- * LogioDatabase: Room veritabanının tanımı (tek tablo: journal_entries).
+ * LogioDatabase: Room veritabanının tanımı (journal_entries ve çeviri önbelleği entry_translations).
  *
  * version: Tablo yapısı her değiştiğinde 1 artırılır ve bir Migration yazılır; yoksa uygulama açılışta hata verir.
  * exportSchema: Her sürümün yapısı app/schemas/ klasörüne JSON olarak kaydedilir (git'e eklenmeli).
@@ -8,16 +8,20 @@
  */
 package com.example.logio.data.local
 
+import androidx.room.AutoMigration
 import androidx.room.Database
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
 
 @Database(
-    entities = [JournalEntryEntity::class],
-    version = 14,
-    exportSchema = true
+    entities = [JournalEntryEntity::class, EntryTranslationEntity::class],
+    version = 15,
+    exportSchema = true,
+    // 15: kayıt çevirileri tablosu (entry_translations) eklendi; mevcut kayıtlara dokunulmaz
+    autoMigrations = [AutoMigration(from = 14, to = 15)]
 )
 @TypeConverters(Converters::class)
 abstract class LogioDatabase : RoomDatabase() {
     abstract fun journalDao(): JournalDao
+    abstract fun translationDao(): EntryTranslationDao
 }

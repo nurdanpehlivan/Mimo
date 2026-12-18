@@ -11,6 +11,7 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import com.example.logio.R
+import com.example.logio.data.audio.VOICE_PLACEHOLDER
 import com.example.logio.data.local.EntryType
 import com.example.logio.data.local.JournalEntryEntity
 import com.example.logio.util.Money
@@ -69,6 +70,9 @@ fun displayEntryTitle(entry: JournalEntryEntity, localizer: EntryLocalizer = rem
             else -> null
         }
     }
+    if (!LocalShowOriginal.current) {
+        LocalEntryTranslations.current.forEntry(entry)?.title?.let { return it }
+    }
     return localizer.title(entry)
 }
 
@@ -77,6 +81,17 @@ fun displayEntryContent(entry: JournalEntryEntity, localizer: EntryLocalizer = r
     if (entry.entryType == EntryType.TODO) return null
     val content = entry.content.trim()
     if (content.isBlank() || isBrokenTemplateText(content)) return null
+    // Henüz yazıya çevrilmemiş sesli notun yer tutucusu ("Sesli Not") her dilde gizlenir
+    if (entry.entryType == EntryType.VOICE && content == VOICE_PLACEHOLDER) return null
+    if (!LocalShowOriginal.current) {
+        // Çeviri: film/kitapta yalnızca özet çevrilir (not ve puan yerinde kalır), notlarda içeriğin tamamı
+        val translation = LocalEntryTranslations.current.forEntry(entry)
+        val translated = translation?.content
+        if (translation != null && translated != null) {
+            if (!translation.summaryOnly) return translated
+            localizer.contentWithSummary(entry, translated)?.let { return it }
+        }
+    }
     return localizer.content(entry)
 }
 

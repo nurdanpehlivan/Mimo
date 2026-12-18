@@ -66,6 +66,7 @@ import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import coil.compose.AsyncImage
 import com.example.logio.data.health.SleepSummary
+import com.example.logio.data.audio.VOICE_PLACEHOLDER
 import com.example.logio.data.local.EntryType
 import com.example.logio.data.local.JournalEntryEntity
 import com.example.logio.ui.theme.MimoNavy
@@ -775,8 +776,11 @@ fun EntryDetailSheet(
 ) {
     val timeFormat = remember { SimpleDateFormat("HH:mm · dd MMMM yyyy", Locale.getDefault()) }
     val look = entryLook(entry.entryType)
+    // Çeviri varken "Orijinali göster" ile kaydın kendi metnine dönülebilir
+    var showOriginal by remember(entry.id) { mutableStateOf(false) }
     
     ModalBottomSheet(onDismissRequest = onDismiss, containerColor = Color.White, shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp)) {
+      CompositionLocalProvider(LocalShowOriginal provides showOriginal) {
         Column(modifier = Modifier.fillMaxWidth().padding(24.dp).navigationBarsPadding().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Surface(shape = RoundedCornerShape(12.dp), color = look.wash, modifier = Modifier.size(48.dp)) {
@@ -823,6 +827,8 @@ fun EntryDetailSheet(
                 displayEntryContent(entry)?.let { Text(it, fontSize = 16.sp, color = Color(0xFF334155), lineHeight = 24.sp) }
             }
 
+            EntryTranslateRow(entry = entry, showOriginal = showOriginal, onToggleOriginal = { showOriginal = !showOriginal })
+
             if (entry.calories != null) {
                 Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp), colors = CardDefaults.cardColors(containerColor = Color(0xFFF1F5F9))) {
                     Column(Modifier.padding(16.dp)) {
@@ -839,6 +845,72 @@ fun EntryDetailSheet(
             }
             
             Spacer(Modifier.height(24.dp))
+        }
+      }
+    }
+}
+
+/** Kullanıcının kendi metni olan kayıt türleri: elle çevrilebilir. Su, uyku gibi kayıtlar zaten uygulamanın dilinde. */
+private val TranslatableTypes = setOf(
+    EntryType.TEXT, EntryType.PHOTO, EntryType.VIDEO, EntryType.VOICE, EntryType.TODO, EntryType.LINK,
+    EntryType.LOCATION, EntryType.FILM, EntryType.BOOK, EntryType.MUSIC, EntryType.MEAL, EntryType.EXPENSE
+)
+
+/** Kayıt ayrıntısının altındaki çeviri satırı: "Türkçe'ye çevir" ya da çeviri varsa "Orijinali göster". */
+@Composable
+private fun EntryTranslateRow(entry: JournalEntryEntity, showOriginal: Boolean, onToggleOriginal: () -> Unit) {
+    if (entry.entryType !in TranslatableTypes) return
+    val state = LocalEntryTranslations.current
+    val translation = state.forEntry(entry)
+    // Dilin kendi adıyla: "Türkçe", "English", "Deutsch"; İspanyolca ve Portekizcede dil adları küçük harfle yazılır
+    val languageName = remember(state.lang) {
+        val locale = Locale.forLanguageTag(state.lang)
+        val name = locale.getDisplayLanguage(locale)
+        if (state.lang in setOf("es", "pt")) name else name.replaceFirstChar { it.titlecase(locale) }
+    }
+
+    if (translation != null) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Rounded.Translate, contentDescription = null, tint = Color(0xFF94A3B8), modifier = Modifier.size(16.dp))
+            Spacer(Modifier.width(6.dp))
+            Text(stringResource(R.string.translate_by_ai), style = MaterialTheme.typography.labelSmall, color = Color(0xFF94A3B8))
+            Spacer(Modifier.weight(1f))
+            TextButton(onClick = onToggleOriginal) {
+                Text(stringResource(if (showOriginal) R.string.translate_show_translation else R.string.translate_show_original), color = MimoPurple)
+            }
+        }
+        return
+    }
+
+    // Çevrilecek metin: ekranda görünen (uygulama şablonları zaten bu dilde) başlık ve içerik
+    val sourceTitle = displayEntryTitle(entry)
+    val sourceContent = if (entry.entryType == EntryType.TODO) {
+        entry.content.split("\n").mapNotNull { it.takeIf { line -> line.length >= 3 }?.substring(3)?.trim() }.joinToString("\n")
+    } else {
+        displayEntryContent(entry)?.takeUnless { it == VOICE_PLACEHOLDER }
+    }
+    if (sourceTitle.isNullOrBlank() && sourceContent.isNullOrBlank()) return
+
+    val translating = entry.id in state.translatingIds
+    Column {
+        if (translating) {
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 12.dp)) {
+                CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp, color = MimoPurple)
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(R.string.translate_in_progress), style = MaterialTheme.typography.labelLarge, color = MimoPurple)
+            }
+        } else {
+            TextButton(onClick = {
+                // Yapılacaklar listesinde satırların "[ ]" işaretleri bozulmasın diye yalnızca başlık çevrilir
+                state.translate(entry, sourceTitle, if (entry.entryType == EntryType.TODO) null else sourceContent)
+            }) {
+                Icon(Icons.Rounded.Translate, contentDescription = null, tint = MimoPurple, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(6.dp))
+                Text(stringResource(R.string.translate_to, languageName), color = MimoPurple)
+            }
+        }
+        if (entry.id in state.failedIds) {
+            Text(stringResource(R.string.translate_failed), style = MaterialTheme.typography.labelSmall, color = Color(0xFFEF4444))
         }
     }
 }

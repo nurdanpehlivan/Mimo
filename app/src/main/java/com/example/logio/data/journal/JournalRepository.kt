@@ -9,6 +9,7 @@
 package com.example.logio.data.journal
 
 import com.example.logio.data.local.EntryType
+import com.example.logio.data.local.EntryTranslationDao
 import com.example.logio.data.local.JournalDao
 import com.example.logio.data.local.JournalEntryEntity
 import kotlinx.coroutines.flow.Flow
@@ -17,7 +18,8 @@ import javax.inject.Singleton
 
 @Singleton
 class JournalRepository @Inject constructor(
-    private val journalDao: JournalDao
+    private val journalDao: JournalDao,
+    private val translationDao: EntryTranslationDao
 ) {
     /** Tüm kayıtlar, en yeni en üstte. Veritabanı değiştikçe yeni listeyi kendiliğinden gönderir. */
     val entries: Flow<List<JournalEntryEntity>> = journalDao.getAllEntries()
@@ -31,7 +33,11 @@ class JournalRepository @Inject constructor(
 
     suspend fun update(entry: JournalEntryEntity) = journalDao.updateEntry(entry)
 
-    suspend fun delete(entry: JournalEntryEntity) = journalDao.deleteEntry(entry)
+    suspend fun delete(entry: JournalEntryEntity) {
+        journalDao.deleteEntry(entry)
+        // Kaydın çevirileri de silinir (önbellekte sahipsiz çeviri kalmasın)
+        translationDao.deleteForEntry(entry.id)
+    }
 
     /** Yapılacaklar listesindeki [index]. satırın işaretini değiştirir ("[ ]" ↔ "[x]"). */
     suspend fun toggleTodoItem(entry: JournalEntryEntity, index: Int) {

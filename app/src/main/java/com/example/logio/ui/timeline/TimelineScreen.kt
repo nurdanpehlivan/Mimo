@@ -55,6 +55,10 @@ import com.example.logio.ui.theme.MimoPurple
 import com.example.logio.ui.theme.logioFieldColors
 import com.example.logio.util.EntryLauncher
 import kotlinx.coroutines.launch
+import com.example.logio.data.reminder.ReminderSettings
+import com.example.logio.ui.reminder.ReminderOfferDialog
+import com.example.logio.ui.reminder.rememberReminderEnabler
+import kotlinx.coroutines.delay
 import com.example.logio.ui.premium.PremiumDialog
 import com.example.logio.ui.premium.PremiumPromo
 import com.example.logio.ui.premium.PremiumPromoCard
@@ -209,6 +213,20 @@ fun TimelineScreen(
     // Premium tanıtım kartı: ücretsiz kullanıcı uygulamayı biraz kullandıktan sonra, kapatılırsa 14 gün gizli
     var promoSnoozed by remember { mutableStateOf(PremiumPromo.isSnoozed(context)) }
     val showPremiumPromo = !isPremium && !promoSnoozed && entries.size >= PremiumPromo.PROMO_MIN_ENTRIES
+
+    // Günlük hatırlatma önerisi: kullanıcı ilk kaydını ekledikten sonra bir kez sorulur (Profil'den de açılabilir)
+    var showReminderOffer by remember { mutableStateOf(false) }
+    val reminderDeniedText = stringResource(R.string.reminder_permission_denied)
+    val enableReminder = rememberReminderEnabler { ok ->
+        if (!ok) coroutineScope.launch { snackbarHostState.showSnackbar(reminderDeniedText) }
+    }
+    val hasOwnEntry = entries.any { it.entryType != EntryType.STEPS }
+    LaunchedEffect(hasOwnEntry) {
+        if (hasOwnEntry && !ReminderSettings.wasOffered(context) && !ReminderSettings.isEnabled(context)) {
+            delay(1500)
+            showReminderOffer = true
+        }
+    }
 
     LaunchedEffect(analysisError) {
         if (!analysisError.isNullOrBlank()) {
@@ -655,6 +673,19 @@ fun TimelineScreen(
                 isPremium = isPremium,
                 onPremiumRequired = { premiumReason = PremiumReason.JOURNEY }
             )
+
+            if (showReminderOffer) {
+                ReminderOfferDialog(
+                    onEnable = {
+                        showReminderOffer = false
+                        enableReminder()
+                    },
+                    onDismiss = {
+                        showReminderOffer = false
+                        ReminderSettings.markOffered(context)
+                    }
+                )
+            }
 
             premiumReason?.let { reason ->
                 PremiumDialog(reason = reason, onDismiss = { premiumReason = null })

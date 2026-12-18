@@ -1,6 +1,6 @@
 # Mimo – Privacy Policy
 
-**Last updated:** December 12, 2026
+**Last updated:** December 18, 2026
 
 Mimo is a personal journal app. This policy explains what data Mimo handles, where it goes, and what control you have over it.
 
@@ -17,6 +17,7 @@ If you uninstall Mimo, all of this data is deleted.
 ## 2. Features that send data off your device
 - **Meal analysis:** The meal photo you choose is sent to Google (Gemini, via Firebase AI Logic).
 - **Voice to text:** The voice recording you choose to transcribe is sent to Google (Gemini, via Firebase AI Logic).
+- **Translation:** When you change the app language, AI meal names and movie/book summaries are sent to Google (Gemini, via Firebase AI Logic) to be translated. Your own notes are sent only when you tap "Translate" on an entry.
 - **Map and place search:** The map view, the place name you search, and your location when you tap "my location" are sent to Google (Google Maps, Android Geocoder).
 - **Movie/TV, book and music search:** The search text you type is sent to TVmaze, Open Library and Apple iTunes Search.
 - **Link previews:** The web address you save is contacted to show its title and image.
@@ -42,6 +43,7 @@ If Health Connect has no step data on your phone, Mimo can instead count your st
 
 ## 4. Permissions
 - **Microphone** – only when you record a voice note.
+- **Notifications** – only for the daily reminder, if you turn it on.
 - **Location** – only when you pick a place on the map and tap "my location".
 - **Health Connect (steps, sleep)** – read only, as described above.
 - **Physical activity** – only to count steps with your phone's sensor when Health Connect has no step data.
@@ -65,7 +67,7 @@ Questions or requests: **[E-POSTA ADRESİN]**
 
 # Mimo – Gizlilik Politikası
 
-**Son güncelleme:** 12 Aralık 2026
+**Son güncelleme:** 18 Aralık 2026
 
 Mimo kişisel bir günlük uygulamasıdır. Bu politika, Mimo'nun hangi verileri işlediğini, bu verilerin nereye gittiğini ve senin ne kontrolün olduğunu açıklar.
 
@@ -82,6 +84,7 @@ Mimo'yu silersen bu verilerin tamamı silinir.
 ## 2. Telefondan veri gönderen özellikler
 - **Yemek analizi:** Seçtiğin yemek fotoğrafı Google'a (Gemini, Firebase AI Logic) gönderilir.
 - **Sesi yazıya çevirme:** Çevirmek istediğin ses kaydı Google'a (Gemini, Firebase AI Logic) gönderilir.
+- **Çeviri:** Uygulamanın dilini değiştirdiğinde yapay zekânın verdiği öğün adları ve film/kitap özetleri çevrilmek üzere Google'a (Gemini, Firebase AI Logic) gönderilir. Kendi notların yalnızca bir kayıtta "Çevir"e dokunursan gönderilir.
 - **Harita ve yer arama:** Harita görünümü, aradığın yer adı ve "konumum"a dokunduğunda konumun Google'a (Google Haritalar, Android Geocoder) gönderilir.
 - **Film/dizi, kitap ve müzik arama:** Yazdığın arama metni TVmaze, Open Library ve Apple iTunes Search'e gönderilir.
 - **Bağlantı önizleme:** Kaydettiğin web adresinin başlığını ve görselini göstermek için o siteye bağlanılır.
@@ -107,6 +110,7 @@ Telefonunda Health Connect'te adım verisi yoksa Mimo, adımlarını Google Play
 
 ## 4. İzinler
 - **Mikrofon** – yalnızca sesli not kaydederken.
+- **Bildirimler** – yalnızca açarsan günlük hatırlatma için.
 - **Konum** – yalnızca haritada yer seçip "konumum"a dokunduğunda.
 - **Health Connect (adım, uyku)** – yalnızca okuma, yukarıda anlatıldığı gibi.
 - **Fiziksel aktivite** – yalnızca Health Connect'te adım yoksa adımları telefonun sensörüyle saymak için.

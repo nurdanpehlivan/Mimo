@@ -67,7 +67,7 @@
     <string name="period_month_desc">Últimos 30 dias</string>
     <string name="period_year">Ano</string>
     <string name="period_year_desc">Últimos 12 meses</string>
-    <string name="stats_title">Estatísticas</string>
+    <string name="stats_title">Resumo</string>
     <string name="stats_cheer_good">Você está indo muito bem!</string>
     <string name="stats_cheer_start">Vamos começar!</string>
     <plurals name="stats_saved_memories">
@@ -77,7 +77,7 @@
     </plurals>
     <string name="stats_add_first">Adicione sua primeira lembrança ✨</string>
     <string name="stats_goal_progress">Meta %1$s · %2$d%%</string>
-    <string name="stats_nutrition_water">Alimentação e Água</string>
+    <string name="stats_nutrition_water">Nutrição</string>
     <string name="stats_water_avg">Água %1$s L/dia · %2$d%%</string>
     <string name="stats_no_water">Sem dados de água</string>
     <string name="stats_weekly_flow">Fluxo semanal</string>
@@ -136,15 +136,15 @@
     <string name="type_voice">Nota de voz</string>
     <string name="type_film">Filmes e Séries</string>
     <string name="type_journey_video">Vídeo Journey</string>
-    <string name="badge_first_step">Primeiro Passo</string>
+    <string name="badge_first_step">1º Passo</string>
     <string name="badge_first_step_desc">Salve sua primeira lembrança</string>
     <string name="badge_habit">Hábito</string>
     <string name="badge_habit_desc">Escreva 7 dias seguidos</string>
-    <string name="badge_determined">Determinação</string>
+    <string name="badge_determined">Foco</string>
     <string name="badge_determined_desc">Escreva 30 dias seguidos</string>
     <string name="badge_hundred">Cem</string>
     <string name="badge_hundred_desc">Junte 100 lembranças</string>
-    <string name="badge_photo_hunter">Caçador de Lembranças</string>
+    <string name="badge_photo_hunter">Caçador</string>
     <string name="badge_photo_hunter_desc">Adicione 20 fotos</string>
     <string name="badge_water">Gotinha</string>
     <string name="badge_water_desc">Bata a meta de água em 7 dias</string>
@@ -178,7 +178,7 @@
     </plurals>
     <string name="profile_streak_start">Adicione uma lembrança hoje para começar uma sequência</string>
     <string name="profile_edit">Editar perfil</string>
-    <string name="profile_total_memories">Total de lembranças</string>
+    <string name="profile_total_memories">Lembranças</string>
     <string name="profile_active_days">Dias ativos</string>
     <string name="profile_longest_streak">Maior sequência</string>
     <string name="profile_total_water">Total de água</string>
@@ -536,4 +536,44 @@
     <string name="premium_promo_action">Conhecer</string>
     <string name="meal_one_free_left">Resta 1 análise de refeição grátis hoje. Use sem limites com o Premium.</string>
     <string name="meal_last_free_used">Essa foi sua última análise de refeição grátis de hoje. Use sem limites com o Premium.</string>
+    <!-- Kayıt çevirisi (EntryTranslator) ve paylaşım menüsündeki ad -->
+    <string name="translate_to">Traduzir para %s</string>
+    <string name="translate_in_progress">Traduzindo…</string>
+    <string name="translate_show_original">Ver original</string>
+    <string name="translate_show_translation">Ver tradução</string>
+    <string name="translate_failed">Não foi possível traduzir. Verifique sua conexão e tente de novo.</string>
+    <string name="translate_by_ai">Traduzido com IA</string>
+    <string name="share_label">Salvar no Mimo</string>
+    <!-- Günlük hatırlatma bildirimi (DailyReminder) -->
+    <string name="reminder_channel_name">Lembrete diário</string>
+    <string name="reminder_setting">Lembrete diário</string>
+    <string name="reminder_setting_desc_on">Todo dia às %s, só se você ainda não escreveu</string>
+    <string name="reminder_setting_desc_off">Um toque gentil para registrar seu dia</string>
+    <string name="reminder_time_title">Horário do lembrete</string>
+    <string name="reminder_offer_title">Um lembrete diário?</string>
+    <string name="reminder_offer_text">Se às %s você ainda não tiver registrado seu dia, o Mimo manda um lembrete gentil. Você pode mudar o horário no Perfil.</string>
+    <string name="reminder_offer_yes">Ativar</string>
+    <string name="reminder_offer_no">Agora não</string>
+    <string name="reminder_permission_denied">Para receber lembretes, permita as notificações do Mimo nas configurações do celular.</string>
+    <string name="reminder_streak_title">Mantenha sua sequência 🔥</string>
+    <plurals name="reminder_streak_body">
+        <item quantity="one">Você escreveu %d dia seguido. Adicione hoje em poucos segundos!</item>
+        <item quantity="many">Você escreveu %d dias seguidos. Adicione hoje em poucos segundos!</item>
+        <item quantity="other">Você escreveu %d dias seguidos. Adicione hoje em poucos segundos!</item>
+    </plurals>
+    <string-array name="reminder_titles">
+        <item>Como foi seu dia? ✨</item>
+        <item>O Mimo sente sua falta 💜</item>
+        <item>Até um momento pequeno conta</item>
+        <item>Seu diário está esperando</item>
+        <item>Que tal um registro rápido?</item>
+    </string-array>
+    <string-array name="reminder_bodies">
+        <item>Guarde um momento de hoje: uma foto, uma nota ou só o seu humor.</item>
+        <item>Como você está se sentindo agora? Um toque basta.</item>
+        <item>Bebeu água suficiente hoje? Registre em um segundo 💧</item>
+        <item>Amanhã você vai gostar de ter registrado o dia de hoje.</item>
+        <item>O que te fez sorrir hoje? Guarde no Mimo.</item>
+        <item>Fotografe o seu jantar e deixe a IA contar as calorias 🍽️</item>
+    </string-array>
 </resources>

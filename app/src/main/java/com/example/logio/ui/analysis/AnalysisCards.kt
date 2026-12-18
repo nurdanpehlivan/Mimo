@@ -27,6 +27,7 @@ import androidx.compose.material.icons.rounded.Payments
 import androidx.compose.material.icons.rounded.Restaurant
 import androidx.compose.material.icons.rounded.WbSunny
 import androidx.compose.material3.*
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -45,6 +46,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.logio.R
 import com.example.logio.ui.theme.MimoPurple
 import com.example.logio.util.Money
@@ -89,11 +91,15 @@ internal fun AnalysisHeader(
             }
         }
         Column(modifier = Modifier.weight(1f)) {
+            // Uzun dillerde ("İstatistikler", "Estadísticas") yanındaki kart yüzünden iki satıra bölünmesin: tek satır, gerekirse küçülür
             Text(
                 text = stringResource(R.string.stats_title),
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
-                color = InkPrimary
+                color = InkPrimary,
+                maxLines = 1,
+                softWrap = false,
+                autoSize = TextAutoSize.StepBased(minFontSize = 16.sp, maxFontSize = 24.sp)
             )
             Text(
                 text = periodDescription,

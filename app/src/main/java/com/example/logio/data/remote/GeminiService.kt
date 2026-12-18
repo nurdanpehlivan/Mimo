@@ -75,6 +75,8 @@ class GeminiService @Inject constructor() {
               "fat": 15.0
             }
             Kurallar: Sadece JSON, açıklama veya markdown ekleme.
+            mealName yalnızca yemeğin adı olsun: yenilebilirlik, güvenlik veya sağlık hakkında hiçbir yorum ekleme
+            (ör. "yenilebilir", "zehirsiz", "sağlıklı" yazma). Yabani mantar, bitki veya meyveleri yenilebilir diye tanımlama.
         """.trimIndent()
 
         for (modelName in candidateModels) {
@@ -158,6 +160,43 @@ class GeminiService @Inject constructor() {
             }
         }
 
+        null
+    }
+
+    /**
+     * Metinleri [targetLanguage] diline çevirir (anahtar → metin). Bir istekte birden çok metin gider.
+     * Çevrilemeyen anahtarlar sonuçta yer almaz; hiçbir model yanıt vermezse null döner.
+     * Kota dolduysa GeminiQuotaException fırlatır (çağıran yakalar).
+     */
+    suspend fun translateTexts(texts: Map<String, String>, targetLanguage: String): Map<String, String>? = withContext(Dispatchers.IO) {
+        if (texts.isEmpty()) return@withContext emptyMap()
+        val input = JSONObject(texts as Map<*, *>).toString()
+        val prompt = """
+            Translate every value of this JSON object into $targetLanguage. Keep exactly the same keys.
+            If a value is already in $targetLanguage, return it unchanged.
+            Keep emojis, numbers, line breaks and the names of people, places, films, series, books, songs and brands as they are.
+            Write naturally, as a native speaker would. Return only the JSON object, without explanations or markdown.
+
+            $input
+        """.trimIndent()
+
+        for (modelName in candidateModels) {
+            try {
+                val response = model(modelName, generationConfig { responseMimeType = "application/json" }).generateContent(prompt)
+                val raw = response.text?.trim().orEmpty()
+                val start = raw.indexOf('{')
+                val end = raw.lastIndexOf('}')
+                if (start == -1 || end <= start) continue
+                val json = JSONObject(raw.substring(start, end + 1))
+                return@withContext texts.keys
+                    .associateWith { key -> json.optString(key, "").trim() }
+                    .filterValues { it.isNotBlank() }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                handleModelError(modelName, e)
+            }
+        }
         null
     }
 

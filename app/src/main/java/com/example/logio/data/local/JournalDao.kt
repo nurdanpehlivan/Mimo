@@ -35,4 +35,8 @@ interface JournalDao {
     // Belirli bir türdeki kayıtları filtreleme (Örn: Sadece yemekler veya harcamalar)
     @Query("SELECT * FROM journal_entries WHERE entryType = :type ORDER BY createdAt DESC")
     fun getEntriesByType(type: EntryType): Flow<List<JournalEntryEntity>>
+
+    // Hatırlatma bildirimi için: kullanıcının kendi eklediği kayıtların zamanları (otomatik adım kayıtları hariç)
+    @Query("SELECT createdAt FROM journal_entries WHERE entryType != :excluded ORDER BY createdAt DESC")
+    suspend fun entryTimesExcluding(excluded: EntryType): List<Long>
 }

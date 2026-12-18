@@ -9,6 +9,7 @@ package com.example.logio.di
 import android.content.Context
 import androidx.room.Room
 import com.example.logio.data.local.DatabaseSecurity
+import com.example.logio.data.local.EntryTranslationDao
 import com.example.logio.data.local.JournalDao
 import com.example.logio.data.local.LogioDatabase
 import dagger.Module
@@ -54,4 +55,8 @@ object DatabaseModule {
     fun provideJournalDao(database: LogioDatabase): JournalDao {
         return database.journalDao()
     }
+
+    @Provides
+    @Singleton
+    fun provideTranslationDao(database: LogioDatabase): EntryTranslationDao = database.translationDao()
 }

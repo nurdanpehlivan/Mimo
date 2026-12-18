@@ -20,6 +20,15 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.SystemBarStyle
 import android.graphics.Color as AndroidColor
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.example.logio.ui.timeline.EntryTranslationState
+import com.example.logio.ui.timeline.LocalEntryTranslations
+import com.example.logio.ui.timeline.TranslationViewModel
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -136,10 +145,23 @@ private fun LogioRoot() {
         FloatingBottomBar(selectedTab = selectedTab, onTabClick = { selectedTab = it })
     }
 
-    when (selectedTab) {
-        BottomTab.JOURNAL -> TimelineScreen(onNavigate = { selectedTab = it })
-        BottomTab.CALENDAR -> CalendarScreen(bottomBar = bottomBar)
-        BottomTab.STATS -> AnalysisScreen(bottomBar = bottomBar)
-        BottomTab.PROFILE -> ProfileScreen(bottomBar = bottomBar)
+    // Kayıt çevirileri (öğün adları, özetler, kullanıcının çevirttiği notlar) bütün sekmelerde ekranın dilinde gösterilir
+    val translationViewModel: TranslationViewModel = hiltViewModel()
+    val screenLanguage = LocalConfiguration.current.locales[0].language
+    LaunchedEffect(screenLanguage) { translationViewModel.setLanguage(screenLanguage) }
+    val translations by translationViewModel.translations.collectAsState()
+    val translating by translationViewModel.translating.collectAsState()
+    val failed by translationViewModel.failed.collectAsState()
+    val translationState = remember(screenLanguage, translations, translating, failed) {
+        EntryTranslationState(screenLanguage, translations, translating, failed, translationViewModel::translate)
+    }
+
+    CompositionLocalProvider(LocalEntryTranslations provides translationState) {
+        when (selectedTab) {
+            BottomTab.JOURNAL -> TimelineScreen(onNavigate = { selectedTab = it })
+            BottomTab.CALENDAR -> CalendarScreen(bottomBar = bottomBar)
+            BottomTab.STATS -> AnalysisScreen(bottomBar = bottomBar)
+            BottomTab.PROFILE -> ProfileScreen(bottomBar = bottomBar)
+        }
     }
 }

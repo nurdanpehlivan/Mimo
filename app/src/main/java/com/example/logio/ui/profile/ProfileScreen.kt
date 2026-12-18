@@ -44,6 +44,10 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.example.logio.BuildConfig
 import com.example.logio.data.premium.PremiumManager
 import com.example.logio.R
+import com.example.logio.data.reminder.ReminderSettings
+import com.example.logio.ui.reminder.ReminderTimeDialog
+import com.example.logio.ui.reminder.rememberReminderEnabler
+import com.example.logio.ui.reminder.reminderDescription
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
@@ -57,6 +61,7 @@ import com.example.logio.util.AppLock
 import androidx.fragment.app.FragmentActivity
 import android.widget.Toast
 import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Upload
 import androidx.compose.material.icons.rounded.WorkspacePremium
@@ -134,6 +139,16 @@ fun ProfileScreen(
     val language = remember { AppLocale.current(context) }
     var showLanguageDialog by remember { mutableStateOf(false) }
     var lockEnabled by remember { mutableStateOf(AppLock.isEnabled(context)) }
+    // Günlük hatırlatma: açık/kapalı ve saat (DailyReminder)
+    var reminderEnabled by remember { mutableStateOf(ReminderSettings.isEnabled(context)) }
+    var reminderHour by remember { mutableIntStateOf(ReminderSettings.hour(context)) }
+    var reminderMinute by remember { mutableIntStateOf(ReminderSettings.minute(context)) }
+    var showReminderTime by remember { mutableStateOf(false) }
+    val reminderDeniedText = stringResource(R.string.reminder_permission_denied)
+    val enableReminder = rememberReminderEnabler { ok ->
+        reminderEnabled = ok
+        if (!ok) Toast.makeText(context, reminderDeniedText, Toast.LENGTH_LONG).show()
+    }
     val isPremium by viewModel.isPremium.collectAsState()
     val isSubscribed by viewModel.isSubscribed.collectAsState()
     var showPremiumDialog by remember { mutableStateOf(false) }
@@ -260,6 +275,17 @@ fun ProfileScreen(
                     }
                 )
                 Spacer(modifier = Modifier.height(10.dp))
+                ReminderRow(
+                    enabled = reminderEnabled,
+                    description = reminderDescription(reminderEnabled, reminderHour, reminderMinute),
+                    onToggle = { wanted ->
+                        if (wanted) enableReminder() else {
+                            ReminderSettings.setEnabled(context, false)
+                            reminderEnabled = false
+                        }
+                    },
+                    onTimeClick = { showReminderTime = true }
+                )                Spacer(modifier = Modifier.height(10.dp))
                 SettingsActionRow(
                     icon = Icons.Rounded.Upload,
                     title = stringResource(R.string.settings_backup_export),
@@ -292,6 +318,22 @@ fun ProfileScreen(
                 )
             }
         }
+    }
+
+    if (showReminderTime) {
+        ReminderTimeDialog(
+            initialHour = reminderHour,
+            initialMinute = reminderMinute,
+            onConfirm = { h, m ->
+                ReminderSettings.setTime(context, h, m)
+                reminderHour = h
+                reminderMinute = m
+                showReminderTime = false
+                // Saat seçen kullanıcı hatırlatmayı da istiyordur
+                if (!reminderEnabled) enableReminder()
+            },
+            onDismiss = { showReminderTime = false }
+        )
     }
 
     if (showEditDialog) {
@@ -977,6 +1019,40 @@ private fun AppLockRow(enabled: Boolean, onToggle: (Boolean) -> Unit) {
                     style = MaterialTheme.typography.labelSmall,
                     color = InkSecondary
                 )
+            }
+            Spacer(modifier = Modifier.width(8.dp))
+            Switch(
+                checked = enabled,
+                onCheckedChange = onToggle,
+                colors = SwitchDefaults.colors(checkedTrackColor = MimoPurple, checkedThumbColor = Color.White)
+            )
+        }
+    }
+}
+
+/** Günlük hatırlatma: anahtar aç/kapat, satıra dokununca saat seçilir. */
+@Composable
+private fun ReminderRow(enabled: Boolean, description: String, onToggle: (Boolean) -> Unit, onTimeClick: () -> Unit) {
+    WhiteCard(modifier = Modifier.clickable(onClick = onTimeClick)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier
+                    .size(32.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(MimoCloud)
+            ) {
+                Icon(Icons.Rounded.NotificationsActive, contentDescription = null, tint = MimoPurple, modifier = Modifier.size(18.dp))
+            }
+            Spacer(modifier = Modifier.width(10.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = stringResource(R.string.reminder_setting),
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.SemiBold,
+                    color = InkPrimary
+                )
+                Text(text = description, style = MaterialTheme.typography.labelSmall, color = InkSecondary)
             }
             Spacer(modifier = Modifier.width(8.dp))
             Switch(
